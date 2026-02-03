@@ -2,81 +2,108 @@
 
 **This is the main reference file for all custom commands.**
 
-This file provides a mental map of all available custom commands organized by development lifecycle phase. Each command has detailed documentation in its own file.
+This simplified structure reduces cognitive load and maintenance, merging related commands into more powerful macros.
 
-## Development Lifecycle Commands
+## Main Commands (Macros)
 
-### Planning Phase
-- **[cmd-plan.mdc](cmd-plan.mdc)** - Activar con `/plan`
-  - Generate implementation plan without writing code
-  - Creates `plan.md` with step-by-step approach
+### Design and Planning
+- **[cmd-design.mdc](cmd-design.mdc)** - Activate with `/design`
+  - Creates Spec + Technical Plan + Tasks in a single step
+  - Merges `/spec` and `/plan` functionality
+  - Interactive mode: AI interviews and generates everything
+  - Generates complete `specs/feature-X.md`
 
-### Specification Phase
-- **[cmd-spec.mdc](cmd-spec.mdc)** - Activar con `/spec`
-  - Create detailed requirement specifications
-  - Generates spec files in `specs/` directory
+### Construction and Implementation
+- **[cmd-build.mdc](cmd-build.mdc)** - Activate with `/build`
+  - Reads Spec, implements step by step
+  - **Runs tests automatically** (mandatory rule)
+  - **Refactors automatically** (mandatory rule)
+  - Can make final commit with `--commit`
+  - Merges `/implement` with testing and refactoring
 
-### Implementation Phase
-- **[cmd-implement.mdc](cmd-implement.mdc)** - Activar con `/implement`
-  - Execute implementation step by step
-  - Reads `plan.md` and tracks progress in `tasks.md`
+## Simplified Workflow
 
-### Testing Phase
-- **[cmd-test.mdc](cmd-test.mdc)** - Activar con `/test`
-  - Generate test scaffolding
-  - Create tests based on specs or current context
+```
+1. /design feature-name
+   ↓
+   [AI interviews and creates specs/feature-X.md with spec + plan]
+   ↓
+2. /build @specs/feature-X.md
+   ↓
+   [AI reads spec, implements step 1, runs tests, refactors, marks complete]
+   ↓
+   [AI implements step 2, runs tests, refactors, marks complete]
+   ↓
+   [Repeat until all steps completed]
+   ↓
+3. [Optional] /build --commit
+   ↓
+   [Final commit with conventional message]
+```
 
-### Quality Assurance Phase
-- **[cmd-refactor.mdc](cmd-refactor.mdc)** - Activar con `/refactor`
-  - Audit and refactor code
-  - Ensure code meets project standards
+## Mandatory Rules (Not commands, they are rules)
 
-- **[cmd-audit.mdc](cmd-audit.mdc)** - Activar con `/audit`
+These rules are defined in `.cursor/rules/workflow.mdc` and apply automatically:
+
+- **Mandatory Testing**: Always run tests after implementing
+- **Mandatory Refactoring**: Always run Pint and verify linter
+- **Mandatory Documentation**: Always update docs when finished
+
+## Support Commands (Optional)
+
+These commands can be used independently if you need specific functionality:
+
+- **[cmd-audit.mdc](cmd-audit.mdc)** - Activate with `/audit`
   - Comprehensive code audit
   - Deep analysis of architecture, security, performance
 
-### Documentation Phase
-- **[cmd-docs.mdc](cmd-docs.mdc)** - Activar con `/docs`
+- **[cmd-docs.mdc](cmd-docs.mdc)** - Activate with `/docs`
   - Generate or update API documentation
   - Maintain Swagger/OpenAPI docs
 
-### Version Control Phase
-- **[cmd-git-flow.mdc](cmd-git-flow.mdc)** - Activar con `/git-flow`
-  - Git workflow and branch management
+- **[cmd-git-flow.mdc](cmd-git-flow.mdc)** - Activate with `/git-flow`
+  - Branch and Git workflow management
   - Conventional commits
-
-## Detailed Command Documentation
-
-Each command file contains:
-- **Activation phrase**: "Activar con `/command`" (the magic word)
-- **Purpose**: What the command does
-- **Usage**: How to use it with examples
-- **Behavior**: What happens when activated
-- **Instructions for AI**: How the AI should respond
-- **Integration**: How it fits in the workflow
-
-## Command Workflow
-
-```
-1. /plan      → Generate implementation plan
-2. /spec      → Create detailed specifications
-3. /implement → Execute plan step by step
-4. /test      → Generate and run tests
-5. /refactor  → Ensure code quality
-6. /audit     → Comprehensive review
-7. /docs      → Update documentation
-8. /git-flow  → Commit and create PR
-```
 
 ## Quick Reference
 
 | Phase | Command | Purpose |
 |-------|---------|---------|
-| Planning | `/plan` | Create implementation plan |
-| Specification | `/spec` | Write detailed specs |
-| Implementation | `/implement` | Execute plan step by step |
-| Testing | `/test` | Generate tests |
-| Quality | `/refactor` | Code quality audit |
-| Quality | `/audit` | Comprehensive audit |
-| Documentation | `/docs` | API documentation |
-| Version Control | `/git-flow` | Git workflow |
+| Design | `/design` | Create spec + technical plan |
+| Construction | `/build` | Implement from spec (with automatic tests and refactor) |
+| Audit | `/audit` | Comprehensive audit (optional) |
+| Documentation | `/docs` | Generate API docs (optional) |
+| Git | `/git-flow` | Branch management (optional) |
+
+## Changes from Previous Version
+
+### Merged
+- `/spec` + `/plan` → `/design` (cmd-design.mdc)
+- `/implement` + testing + refactoring → `/build` (cmd-build.mdc)
+
+### Removed (Functionality Moved)
+- `/test` → Now automatic in `/build` (mandatory rule)
+- `/refactor` → Now automatic in `/build` (mandatory rule)
+
+### Maintained (Support Commands)
+- `/audit` - For deep audits
+- `/docs` - For API documentation
+- `/git-flow` - For advanced Git management
+
+## Recommended Usage
+
+**For normal development:**
+1. Use `/design` to create specs
+2. Use `/build` to implement (tests and refactor are automatic)
+
+**For special cases:**
+- Use `/audit` before important releases
+- Use `/docs` when changing APIs
+- Use `/git-flow` for advanced branch management
+
+## Important Notes
+
+- **Testing and refactoring are automatic** in `/build` - you don't need separate commands
+- Rules in `.cursor/rules/workflow.mdc` define what is mandatory
+- Support commands are optional and for specific cases
+- Main flow is: `/design` → `/build`

@@ -19,17 +19,31 @@ This project follows **Spec-Driven Development (SDD)**, where specifications are
 ### 3. Implement According to Spec
 - Write code that fulfills the spec contract
 - Follow architecture guidelines from `architecture.mdc`
-- Use stack technologies from `stack.mdc`
+- Use stack technologies from `tech-stack.mdc`
 
-### 4. Write Tests Based on Spec
-- Tests validate that implementation matches the spec
-- Use `/test` command to generate test scaffolding
-- Ensure all spec scenarios are covered
+## MANDATORY RULES (NOT OPTIONAL)
 
-### 5. Refactor and Polish
-- Use `/refactor` command to ensure code quality
-- Follow PSR-12 standards
-- Maintain SOLID principles
+### Mandatory Testing
+**ALWAYS write tests after implementing code:**
+- After each implementation step, run tests automatically
+- If tests fail, fix the code before continuing
+- Ensure minimum 80% coverage for new code
+- Use Pest PHP for all tests
+- Tests must validate that implementation fulfills the spec
+
+### Mandatory Refactoring
+**ALWAYS refactor after implementing:**
+- Run Laravel Pint for automatic formatting
+- Verify code follows PSR-12
+- Ensure SOLID principles are followed
+- Remove code duplication
+- Verify no linter errors before continuing
+
+### Mandatory Documentation
+**ALWAYS update documentation when finished:**
+- Update the spec if something changed during implementation
+- Update API documentation (Swagger) if necessary
+- Mark completed tasks in the spec checklist
 
 ### 6. Git Workflow
 - Use `/git-flow` command for branch management

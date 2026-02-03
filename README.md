@@ -13,69 +13,111 @@ This is a **Spec-Driven Development (SDD)** skeleton project built with Laravel.
 
 ### Spec-Driven Development Workflow
 
-The project follows a structured lifecycle-driven workflow:
+The project follows a **simplified, agile workflow** that reduces cognitive load and maintenance:
 
-1. **Plan** (`/plan`) - Generate implementation plan without writing code
-2. **Spec** (`/spec`) - Create detailed requirement specifications
-3. **Implement** (`/implement`) - Execute plan step by step, tracking progress
-4. **Test** (`/test`) - Generate and run tests based on specs
-5. **Refactor** (`/refactor`) - Ensure code quality and standards
-6. **Audit** (`/audit`) - Comprehensive code review
-7. **Docs** (`/docs`) - Update API documentation
-8. **Git Flow** (`/git-flow`) - Version control and conventional commits
+1. **Design** (`/design`) - Create specification + technical plan + tasks in one step
+2. **Build** (`/build`) - Read spec, implement step by step with automatic testing and refactoring
 
-### Project Structure
+### Simplified Project Structure
 
 ```
 .cursor/
 ├── rules/                    # Development rules and guidelines
-│   ├── architecture.mdc      # Architecture principles and patterns
-│   ├── stack.mdc            # Technology stack and tools
-│   └── workflow.mdc         # SDD workflow and processes
-└── commands/                 # Custom command definitions
+│   ├── tech-stack.mdc       # Technology stack (Laravel 11, Pest, etc.)
+│   ├── architecture.mdc     # Architecture principles and patterns
+│   └── workflow.mdc         # SDD workflow with mandatory rules
+└── commands/                 # Custom command definitions (macros)
     ├── 00-index.mdc         # Main command index and reference
-    ├── cmd-plan.mdc         # Planning phase command
-    ├── cmd-spec.mdc         # Specification phase command
-    ├── cmd-implement.mdc    # Implementation phase command
-    ├── cmd-test.mdc         # Testing phase command
-    ├── cmd-refactor.mdc     # Code quality command
-    ├── cmd-audit.mdc        # Comprehensive audit command
-    ├── cmd-docs.mdc         # Documentation command
-    └── cmd-git-flow.mdc     # Version control command
+    ├── cmd-design.mdc       # Design phase: creates spec + plan
+    ├── cmd-build.mdc        # Build phase: implements with auto-testing
+    ├── cmd-audit.mdc        # Comprehensive audit (optional)
+    ├── cmd-docs.mdc         # API documentation (optional)
+    └── cmd-git-flow.mdc     # Version control (optional)
 
 specs/                        # Feature specifications
 ├── templates/               # Spec templates
 │   └── feature-spec.mdc     # Template for new specs
 └── examples/                # Example specifications
     └── example-spec.mdc     # Example: User Authentication
-
-.cursorignore                # Files to ignore in Cursor
 ```
 
-### Custom Commands
+### Main Commands (Macros)
 
-All commands are organized by development lifecycle phase. See `.cursor/commands/00-index.mdc` for complete documentation.
+**Design Phase:**
+- `/design feature-name` - Creates complete spec with technical plan
+  - Interactive mode: AI interviews you and generates everything
+  - Generates `specs/feature-X.md` with spec + plan integrated
 
-**Lifecycle Commands:**
-- `/plan` - Generate `plan.md` with step-by-step implementation approach
-- `/spec` - Create detailed specs in `specs/` directory
-- `/implement` - Execute `plan.md` step by step, update `tasks.md`
+**Build Phase:**
+- `/build @specs/feature-X.md` - Implements from spec step by step
+  - **Automatic testing** after each step (mandatory rule)
+  - **Automatic refactoring** after each step (mandatory rule)
+  - Updates spec with progress
+  - Optional: `--commit` for automatic final commit
 
-**Support Commands:**
-- `/test` - Generate test scaffolding
-- `/refactor` - Code quality audit and fixes
-- `/audit` - Comprehensive code analysis
+### Support Commands (Optional)
+
+- `/audit` - Comprehensive code audit
 - `/docs` - Generate/update API documentation
 - `/git-flow` - Git workflow and branch management
 
+### Mandatory Rules (Automatic)
+
+These rules are defined in `.cursor/rules/workflow.mdc` and apply automatically during `/build`:
+
+- **Mandatory Testing**: Tests run automatically after each implementation step
+- **Mandatory Refactoring**: Laravel Pint and linter checks run automatically
+- **Mandatory Documentation**: Spec and API docs updated automatically
+
 ### Quick Start
 
-1. **Plan your feature**: Use `/plan` to generate an implementation plan
-2. **Create specification**: Use `/spec create feature-name` to create detailed specs
-3. **Implement**: Use `/implement` to execute the plan step by step
-4. **Test**: Use `/test` to generate tests based on specs
-5. **Quality check**: Use `/refactor` and `/audit` before committing
-6. **Document**: Use `/docs` to update API documentation
-7. **Commit**: Use `/git-flow` for proper version control
+1. **Design your feature**: 
+   ```
+   /design user-authentication
+   ```
+   AI will interview you and create `specs/user-authentication.md` with complete spec + technical plan
 
-For detailed command usage, see `.cursor/commands/00-index.mdc`.
+2. **Build from spec**:
+   ```
+   /build @specs/user-authentication.md
+   ```
+   AI will:
+   - Read the spec and technical plan
+   - Implement Step 1 → Run tests → Refactor → Mark complete
+   - Implement Step 2 → Run tests → Refactor → Mark complete
+   - Repeat until all steps are done
+   - Update spec status to "Implemented"
+
+3. **Optional: Auto-commit**:
+   ```
+   /build @specs/user-authentication.md --commit
+   ```
+   Creates final commit with conventional message
+
+### Workflow Benefits
+
+**Before (Complex):**
+- `/plan` → `/spec` → `/implement` → `/test` → `/refactor` → manual commit
+- Multiple commands, easy to forget steps
+- High cognitive load
+
+**Now (Simplified):**
+- `/design` → `/build`
+- Testing and refactoring are automatic (mandatory rules)
+- Lower cognitive load, faster workflow
+
+### Detailed Documentation
+
+- **Commands**: See `.cursor/commands/00-index.mdc` for complete command reference
+- **Rules**: See `.cursor/rules/` for architecture, stack, and workflow guidelines
+- **Specs**: See `specs/README.md` for specification guidelines
+
+### Technology Stack
+
+- **Laravel 11.x** with PHP 8.2+
+- **Pest PHP** for testing
+- **Laravel Pint** for code formatting
+- **L5-Swagger** for API documentation
+- **Laravel Sanctum** for authentication
+
+See `.cursor/rules/tech-stack.mdc` for complete stack details.

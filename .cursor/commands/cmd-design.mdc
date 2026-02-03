@@ -1,0 +1,141 @@
+# /design Command
+
+**Activate with `/design`**
+
+## Purpose
+
+Creates the Specification (Spec) + Technical Plan + Tasks in a single step. Merges `/spec` and `/plan` functionality for a more agile workflow.
+
+## Usage
+
+- `/design feature-name` - Create spec + plan for a new feature
+- `/design @specs/feature-X.md` - Generate technical plan from existing spec
+- `/design` - Interactive mode: AI interviews you and generates everything
+
+## Behavior
+
+When activated with `/design`, the AI should:
+
+1. **Act as Requirements Analyst and Architect**: Combines both roles
+2. **Interview the user** (if there's not enough context):
+   - What feature do you want to build?
+   - What are the main requirements?
+   - Are there any technical constraints?
+   - What endpoints/APIs do you need?
+3. **Create the Spec** in `specs/feature-X.md`:
+   - Use template: `specs/templates/feature-spec.mdc`
+   - Complete all required sections
+   - Define API contract if applicable
+   - Document edge cases
+4. **Generate Technical Plan** integrated in the spec or as additional section:
+   - Architecture and technical decisions
+   - Detailed implementation steps
+   - Dependencies between steps
+   - Testing strategy
+5. **Create Tasks** (optional, can be in the spec):
+   - List of actionable tasks
+   - Execution order
+   - Completion criteria
+
+## Output Structure
+
+The generated file `specs/feature-X.md` should include:
+
+```markdown
+# Feature Specification: [Feature Name]
+
+## Metadata
+- Status: Draft
+- Created: YYYY-MM-DD
+- ...
+
+## Overview
+[Complete description]
+
+## Acceptance Criteria
+[Checklist]
+
+## API Contract
+[If applicable]
+
+## Technical Plan
+
+### Architecture
+- Technical decisions
+- Patterns to use
+- File structure
+
+### Implementation Steps
+
+#### Step 1: [Task]
+- [ ] Subtask 1.1
+- [ ] Subtask 1.2
+- Dependencies: [List]
+- Tests: [What to test]
+
+#### Step 2: [Task]
+- [ ] Subtask 2.1
+- ...
+
+### Testing Strategy
+- Unit tests: [What to test]
+- Feature tests: [What to test]
+
+## Implementation Checklist
+[Complete checklist]
+```
+
+## Instructions for AI
+
+When user activates `/design`:
+
+1. **If there's not enough context**: Interview user with specific questions
+2. **Read template** from `specs/templates/feature-spec.mdc`
+3. **Create spec file** in `specs/feature-X.md`
+4. **Complete ALL sections**:
+   - Metadata, Overview, Acceptance Criteria
+   - API Contract (if applicable)
+   - Business Logic, Edge Cases
+   - Database Changes, Services/Classes
+   - Testing Requirements
+   - **Technical Plan** (new, merged)
+   - Implementation Checklist
+5. **Technical Plan must include**:
+   - Architectural decisions
+   - Numbered and ordered steps
+   - Clear dependencies
+   - What to test in each step
+6. **DO NOT write code yet** - only the spec and plan
+
+## Workflow
+
+```
+User: /design user-authentication
+  ↓
+AI: [Interview if necessary]
+  ↓
+AI: Creates specs/user-authentication.md
+  ↓
+AI: [Complete spec with integrated Technical Plan]
+  ↓
+User: /build @specs/user-authentication.md
+```
+
+## Integration
+
+- Generated spec is used by `/build` to implement
+- Technical plan within spec guides step-by-step implementation
+- Tasks are marked as completed during `/build`
+
+## Example
+
+User: `/design user-login`
+
+AI should:
+1. Ask: "What type of authentication do you need? Email/password? Tokens?"
+2. Create `specs/api/auth/user-login.md`
+3. Include:
+   - API Contract: `POST /api/v1/auth/login`
+   - Technical Plan: "Use Laravel Sanctum, create LoginRequest, AuthController, tests"
+   - Steps: "1. Create migration for tokens, 2. Create LoginRequest, 3. Create AuthController..."
+4. DO NOT write PHP code yet
