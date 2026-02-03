@@ -1,0 +1,56 @@
+# /refactor Command
+
+**Activar con `/refactor`**
+
+## Purpose
+
+Audit and refactor code to ensure it meets project standards.
+
+**Usage**:
+- `/refactor` - Audit current file
+- `/refactor app/Services` - Audit entire Services directory
+- `/refactor --fix` - Audit and apply automatic fixes
+
+**Checks**:
+- [ ] Follows PSR-12 coding standards
+- [ ] Follows SOLID principles
+- [ ] Proper dependency injection
+- [ ] No code duplication
+- [ ] Appropriate naming conventions
+- [ ] Proper error handling
+- [ ] Documentation/comments where needed
+- [ ] Matches architecture guidelines
+
+**Behavior**:
+- Analyzes code structure
+- Identifies violations
+- Suggests improvements
+- Can apply automatic fixes (with `--fix`)
+- Runs Laravel Pint if available
+
+**Output Format**:
+```
+Refactoring Audit Results:
+✓ PSR-12 compliance
+✓ SOLID principles
+⚠ Consider extracting method: complex logic in controller
+✗ Missing type hints in method parameters
+```
+
+**What Gets Checked**:
+1. **Code Style**: PSR-12 compliance, indentation, spacing
+2. **Architecture**: Layer separation, SOLID principles
+3. **Best Practices**: Dependency injection, error handling
+4. **Code Quality**: Duplication, complexity, naming
+5. **Documentation**: Comments, PHPDoc blocks
+
+**Automatic Fixes** (with `--fix`):
+- Code formatting (via Laravel Pint)
+- Import organization
+- Basic style corrections
+
+**Manual Suggestions**:
+- Architecture improvements
+- Design pattern applications
+- Code extraction opportunities
+- Performance optimizations

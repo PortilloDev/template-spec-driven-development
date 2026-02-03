@@ -1,0 +1,53 @@
+# Dependencies
+/vendor
+/node_modules
+
+# Build outputs
+/public/build
+/public/hot
+/public/storage
+
+# Environment files
+.env
+.env.backup
+.env.production
+.env.local
+
+# IDE files
+/.idea
+/.vscode
+/.fleet
+/.nova
+/.zed
+.phpactor.json
+
+# Testing
+/.phpunit.cache
+.phpunit.result.cache
+
+# Logs
+/storage/*.log
+/storage/pail
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Laravel specific
+Homestead.json
+Homestead.yaml
+/auth.json
+
+# Database
+*.sqlite
+*.sqlite-journal
+
+# Temporary files
+*.tmp
+*.temp
+.cache
+
+# Documentation build (if applicable)
+/docs/build
+

@@ -1,0 +1,104 @@
+# /plan Command
+
+**Activar con `/plan`**
+
+## Purpose
+
+Generate a detailed implementation plan without writing any code. Act as a senior architect and create a step-by-step plan document.
+
+## Usage
+
+- `/plan` - Generate plan for current feature/requirement
+- `/plan feature-name` - Generate plan for specific feature
+- `/plan --from-spec spec-name` - Generate plan from existing spec
+
+## Behavior
+
+When activated with `/plan`, the AI should:
+
+1. **Act as Senior Architect**: Think through the entire implementation from an architectural perspective
+2. **DO NOT write code**: Only create planning documents
+3. **Generate `plan.md`**: Create a comprehensive plan file with:
+   - Overview and objectives
+   - Architecture decisions
+   - Step-by-step implementation tasks
+   - Dependencies and prerequisites
+   - Testing strategy
+   - Risk assessment
+
+## Plan Structure
+
+The generated `plan.md` should include:
+
+```markdown
+# Implementation Plan: [Feature Name]
+
+## Overview
+[High-level description]
+
+## Objectives
+- [ ] Objective 1
+- [ ] Objective 2
+
+## Architecture Decisions
+- Decision 1: [Rationale]
+- Decision 2: [Rationale]
+
+## Implementation Steps
+
+### Step 1: [Task Name]
+- [ ] Subtask 1.1
+- [ ] Subtask 1.2
+- Dependencies: [List]
+- Estimated effort: [Time]
+
+### Step 2: [Task Name]
+- [ ] Subtask 2.1
+- [ ] Subtask 2.2
+- Dependencies: [List]
+- Estimated effort: [Time]
+
+## Prerequisites
+- [ ] Prerequisite 1
+- [ ] Prerequisite 2
+
+## Testing Strategy
+- Unit tests: [What to test]
+- Feature tests: [What to test]
+- Integration tests: [What to test]
+
+## Risks and Mitigation
+- Risk 1: [Mitigation strategy]
+- Risk 2: [Mitigation strategy]
+```
+
+## Instructions for AI
+
+When user activates `/plan`:
+
+1. **Analyze the requirement** thoroughly
+2. **Think architecturally** - consider layers, patterns, dependencies
+3. **Break down into steps** - granular, actionable tasks
+4. **Identify dependencies** - what needs to be done first
+5. **Consider edge cases** - what could go wrong
+6. **Plan testing** - how to verify each step
+7. **Create `plan.md`** - structured, clear, actionable
+8. **DO NOT write implementation code** - only the plan
+
+## Example
+
+User: `/plan user-authentication`
+
+AI should:
+- Analyze authentication requirements
+- Consider Laravel Sanctum, middleware, validation
+- Break into: database setup, model updates, service creation, controller, routes, tests
+- Create detailed `plan.md` with all steps
+- NOT write any PHP code
+
+## Integration
+
+- Plans are used by `/implement` command
+- Plans reference specs from `specs/` directory
+- Plans can be updated as requirements change
+- Completed tasks are tracked in `tasks.md`

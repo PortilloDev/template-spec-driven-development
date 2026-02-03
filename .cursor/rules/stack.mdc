@@ -1,0 +1,51 @@
+# Technology Stack
+
+## Backend Framework
+- **Laravel 12.x**: PHP 8.2+ web framework
+- **PHP 8.2+**: Programming language
+
+## Testing
+- **Pest PHP**: Modern testing framework
+- **PHPUnit**: Unit testing framework (fallback)
+- **Laravel Testing**: Built-in testing utilities
+
+## Code Quality
+- **Laravel Pint**: Code style fixer (PSR-12)
+- **PHPStan/Psalm**: Static analysis (optional)
+
+## API Documentation
+- **L5-Swagger**: OpenAPI/Swagger documentation
+
+## Database
+- **SQLite**: Default for development
+- **MySQL/PostgreSQL**: Production databases
+- **Eloquent ORM**: Database abstraction
+
+## Authentication
+- **Laravel Sanctum**: API token authentication
+
+## Development Tools
+- **Laravel Sail**: Docker development environment
+- **Laravel Tinker**: REPL for Laravel
+- **Laravel Pail**: Real-time log viewer
+
+## Package Management
+- **Composer**: PHP dependency manager
+- **NPM**: JavaScript dependency manager
+
+## Frontend (if applicable)
+- **Vite**: Build tool and dev server
+
+## Version Control
+- **Git**: Source control
+- Follow Git Flow or GitHub Flow
+
+## Coding Standards
+- **PSR-12**: PHP coding standard
+- **PSR-4**: Autoloading standard
+- Use Laravel Pint for automatic formatting
+
+## Environment
+- Use `.env` for configuration
+- Never commit `.env` files
+- Use `.env.example` as template

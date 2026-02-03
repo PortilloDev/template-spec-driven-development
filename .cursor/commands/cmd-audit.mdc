@@ -1,0 +1,100 @@
+# /audit Command
+
+**Activar con `/audit`**
+
+## Purpose
+
+Comprehensive code audit (similar to refactor but more thorough).
+
+**Usage**:
+- `/audit` - Full project audit
+- `/audit app/Services` - Audit specific directory
+- `/audit --strict` - Strict mode with more checks
+- `/audit --report` - Generate detailed report
+
+**Behavior**:
+- Performs deep code analysis
+- Checks architecture compliance
+- Identifies security issues
+- Analyzes performance bottlenecks
+- Reviews test coverage
+- Validates against specs
+
+**Audit Areas**:
+
+1. **Architecture Compliance**
+   - Layer separation
+   - SOLID principles
+   - Design patterns usage
+   - Dependency management
+
+2. **Code Quality**
+   - Complexity metrics
+   - Code duplication
+   - Naming conventions
+   - Documentation coverage
+
+3. **Security**
+   - Input validation
+   - SQL injection risks
+   - XSS vulnerabilities
+   - Authentication/Authorization
+   - Sensitive data exposure
+
+4. **Performance**
+   - N+1 query problems
+   - Missing indexes
+   - Inefficient algorithms
+   - Caching opportunities
+
+5. **Testing**
+   - Test coverage
+   - Missing test cases
+   - Test quality
+   - Spec compliance
+
+6. **Spec Compliance**
+   - Implementation matches specs
+   - All spec requirements met
+   - Edge cases handled
+   - API contract followed
+
+**Output Format**:
+```
+Comprehensive Audit Report
+==========================
+
+Architecture: ✓ Pass
+  - Layer separation: ✓
+  - SOLID principles: ✓
+  - Design patterns: ⚠
+
+Code Quality: ⚠ Warning
+  - Complexity: ⚠ High complexity in UserService
+  - Duplication: ✓
+  - Documentation: ✗ Missing PHPDoc
+
+Security: ✓ Pass
+  - Input validation: ✓
+  - SQL injection: ✓
+  - XSS: ✓
+
+Performance: ⚠ Warning
+  - N+1 queries: ✗ Found in TaskController
+  - Missing indexes: ⚠
+
+Testing: ⚠ Warning
+  - Coverage: 75% (target: 80%)
+  - Missing tests: UserService::update()
+
+Spec Compliance: ✓ Pass
+  - All specs implemented: ✓
+  - Edge cases handled: ✓
+```
+
+**When to Use**:
+- Before major releases
+- During code reviews
+- When onboarding new developers
+- After refactoring large sections
+- Periodically (monthly/quarterly)

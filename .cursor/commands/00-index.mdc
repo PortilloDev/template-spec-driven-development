@@ -1,0 +1,82 @@
+# Commands Index
+
+**This is the main reference file for all custom commands.**
+
+This file provides a mental map of all available custom commands organized by development lifecycle phase. Each command has detailed documentation in its own file.
+
+## Development Lifecycle Commands
+
+### Planning Phase
+- **[cmd-plan.mdc](cmd-plan.mdc)** - Activar con `/plan`
+  - Generate implementation plan without writing code
+  - Creates `plan.md` with step-by-step approach
+
+### Specification Phase
+- **[cmd-spec.mdc](cmd-spec.mdc)** - Activar con `/spec`
+  - Create detailed requirement specifications
+  - Generates spec files in `specs/` directory
+
+### Implementation Phase
+- **[cmd-implement.mdc](cmd-implement.mdc)** - Activar con `/implement`
+  - Execute implementation step by step
+  - Reads `plan.md` and tracks progress in `tasks.md`
+
+### Testing Phase
+- **[cmd-test.mdc](cmd-test.mdc)** - Activar con `/test`
+  - Generate test scaffolding
+  - Create tests based on specs or current context
+
+### Quality Assurance Phase
+- **[cmd-refactor.mdc](cmd-refactor.mdc)** - Activar con `/refactor`
+  - Audit and refactor code
+  - Ensure code meets project standards
+
+- **[cmd-audit.mdc](cmd-audit.mdc)** - Activar con `/audit`
+  - Comprehensive code audit
+  - Deep analysis of architecture, security, performance
+
+### Documentation Phase
+- **[cmd-docs.mdc](cmd-docs.mdc)** - Activar con `/docs`
+  - Generate or update API documentation
+  - Maintain Swagger/OpenAPI docs
+
+### Version Control Phase
+- **[cmd-git-flow.mdc](cmd-git-flow.mdc)** - Activar con `/git-flow`
+  - Git workflow and branch management
+  - Conventional commits
+
+## Detailed Command Documentation
+
+Each command file contains:
+- **Activation phrase**: "Activar con `/command`" (the magic word)
+- **Purpose**: What the command does
+- **Usage**: How to use it with examples
+- **Behavior**: What happens when activated
+- **Instructions for AI**: How the AI should respond
+- **Integration**: How it fits in the workflow
+
+## Command Workflow
+
+```
+1. /plan      → Generate implementation plan
+2. /spec      → Create detailed specifications
+3. /implement → Execute plan step by step
+4. /test      → Generate and run tests
+5. /refactor  → Ensure code quality
+6. /audit     → Comprehensive review
+7. /docs      → Update documentation
+8. /git-flow  → Commit and create PR
+```
+
+## Quick Reference
+
+| Phase | Command | Purpose |
+|-------|---------|---------|
+| Planning | `/plan` | Create implementation plan |
+| Specification | `/spec` | Write detailed specs |
+| Implementation | `/implement` | Execute plan step by step |
+| Testing | `/test` | Generate tests |
+| Quality | `/refactor` | Code quality audit |
+| Quality | `/audit` | Comprehensive audit |
+| Documentation | `/docs` | API documentation |
+| Version Control | `/git-flow` | Git workflow |

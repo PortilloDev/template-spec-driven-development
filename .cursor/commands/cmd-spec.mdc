@@ -1,0 +1,107 @@
+# /spec Command
+
+**Activar con `/spec`**
+
+## Purpose
+
+Create or update detailed requirement specifications in the `specs/` directory. Act as a requirements analyst and create comprehensive spec documents.
+
+## Usage
+
+- `/spec create feature-name` - Create new spec
+- `/spec update feature-name` - Update existing spec
+- `/spec list` - List all specs
+- `/spec show feature-name` - Show spec content
+- `/spec status feature-name` - Show spec status
+
+## Behavior
+
+When activated with `/spec`, the AI should:
+
+1. **Act as Requirements Analyst**: Gather and document all requirements
+2. **Use Spec Template**: Base new specs on `specs/templates/feature-spec.mdc`
+3. **Create in `specs/` directory**: Organize specs appropriately
+4. **Include all sections**: Complete all required fields
+5. **Set initial status**: Mark as "Draft" initially
+
+## Spec Structure
+
+Each spec should follow the template structure:
+
+- **Metadata**: Status, dates, author, related issues
+- **Overview**: Feature name, description, user story
+- **Acceptance Criteria**: When is it done
+- **API Contract**: Request/Response formats (if applicable)
+- **Business Logic**: Flow and rules
+- **Edge Cases**: Error scenarios and boundaries
+- **Database Changes**: Migrations and models
+- **Services/Classes**: New or modified classes
+- **Testing Requirements**: What needs to be tested
+- **Security Considerations**: Authentication, validation, etc.
+- **Performance Considerations**: Optimization needs
+- **Dependencies**: Internal and external
+- **Implementation Checklist**: Track completion
+
+## Instructions for AI
+
+When user activates `/spec create feature-name`:
+
+1. **Gather requirements** from user or context
+2. **Use template** from `specs/templates/feature-spec.mdc`
+3. **Fill all sections** comprehensively
+4. **Define API contract** if it's an API feature
+5. **List edge cases** - think of what could go wrong
+6. **Document testing needs** - what must be tested
+7. **Set status to "Draft"** - ready for review
+8. **Save to `specs/`** - use appropriate subdirectory
+
+When user activates `/spec update feature-name`:
+
+1. **Read existing spec** from `specs/` directory
+2. **Update relevant sections** based on changes
+3. **Update "Last Updated" date**
+4. **Document changes** in notes section
+5. **Update status** if needed (Draft → Review → Approved)
+
+## Spec Lifecycle
+
+1. **Draft** - Initial creation, under development
+2. **Review** - Under team review
+3. **Approved** - Ready for implementation
+4. **Implemented** - Code matches spec
+5. **Deprecated** - No longer valid
+
+## File Organization
+
+```
+specs/
+├── api/
+│   ├── auth/
+│   │   └── login.mdc
+│   └── users/
+│       └── user-crud.mdc
+├── features/
+│   └── task-management.mdc
+└── templates/
+    └── feature-spec.mdc
+```
+
+## Integration
+
+- Specs are referenced in `/plan` command
+- Specs drive `/implement` command
+- Specs define what `/test` should cover
+- Specs are linked in PR descriptions
+- Spec status updated when feature complete
+
+## Example
+
+User: `/spec create user-authentication`
+
+AI should:
+- Read template from `specs/templates/feature-spec.mdc`
+- Create `specs/api/auth/user-authentication.mdc`
+- Fill in all sections with authentication details
+- Define login endpoint contract
+- List edge cases (invalid credentials, missing fields, etc.)
+- Set status to "Draft"

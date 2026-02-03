@@ -1,0 +1,188 @@
+# Feature Specification: [Feature Name]
+
+## Metadata
+- **Status**: Draft | Review | Approved | Implemented | Deprecated
+- **Created**: YYYY-MM-DD
+- **Last Updated**: YYYY-MM-DD
+- **Author**: [Author Name]
+- **Related Issues**: #[issue-number]
+
+## Overview
+
+### Feature Name
+[Clear, descriptive name of the feature]
+
+### Description
+[Detailed description of what this feature does and why it's needed]
+
+### User Story
+As a [user type], I want to [action] so that [benefit].
+
+## Acceptance Criteria
+
+- [ ] Criterion 1
+- [ ] Criterion 2
+- [ ] Criterion 3
+
+## API Contract (if applicable)
+
+### Endpoint
+```
+[HTTP Method] /api/v1/[endpoint]
+```
+
+### Request
+
+#### Headers
+```
+Content-Type: application/json
+Authorization: Bearer {token}
+```
+
+#### Body
+```json
+{
+  "field1": "value1",
+  "field2": "value2"
+}
+```
+
+#### Validation Rules
+- `field1`: required|string|min:3|max:255
+- `field2`: required|email|unique:users,email
+
+### Response
+
+#### Success (200/201)
+```json
+{
+  "data": {
+    "id": 1,
+    "field1": "value1",
+    "field2": "value2",
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  "message": "Resource created successfully"
+}
+```
+
+#### Error (400/422)
+```json
+{
+  "message": "Validation failed",
+  "errors": {
+    "field1": ["The field1 field is required."],
+    "field2": ["The field2 must be a valid email address."]
+  }
+}
+```
+
+#### Error (404)
+```json
+{
+  "message": "Resource not found"
+}
+```
+
+## Business Logic
+
+### Flow
+1. Step 1
+2. Step 2
+3. Step 3
+
+### Rules
+- Rule 1
+- Rule 2
+- Rule 3
+
+## Edge Cases
+
+### Case 1: [Scenario Name]
+- **Input**: [Description]
+- **Expected Behavior**: [What should happen]
+- **Error Handling**: [How errors are handled]
+
+### Case 2: [Scenario Name]
+- **Input**: [Description]
+- **Expected Behavior**: [What should happen]
+- **Error Handling**: [How errors are handled]
+
+## Database Changes
+
+### Migrations
+- [ ] Create `[table_name]` table
+- [ ] Add `[column]` to `[table]`
+- [ ] Create index on `[table].[column]`
+
+### Models
+- [ ] Create `[ModelName]` model
+- [ ] Define relationships
+- [ ] Add accessors/mutators if needed
+
+## Services/Classes
+
+### New Classes
+- `[ClassName]`: [Purpose]
+
+### Modified Classes
+- `[ClassName]`: [What changed]
+
+## Testing Requirements
+
+### Unit Tests
+- [ ] Test [scenario]
+- [ ] Test [scenario]
+
+### Feature Tests
+- [ ] Test [endpoint] with valid data
+- [ ] Test [endpoint] with invalid data
+- [ ] Test [edge case]
+
+### Test Coverage
+- Target: 80%+ coverage for new code
+
+## Security Considerations
+
+- [ ] Authentication required
+- [ ] Authorization checks
+- [ ] Input sanitization
+- [ ] SQL injection prevention
+- [ ] XSS prevention
+- [ ] CSRF protection
+
+## Performance Considerations
+
+- [ ] Database query optimization
+- [ ] Caching strategy
+- [ ] Rate limiting
+- [ ] Pagination for lists
+
+## Dependencies
+
+### Internal
+- Depends on: [Feature/Service]
+- Affects: [Feature/Service]
+
+### External
+- [Package/Service]: [Purpose]
+
+## Notes
+
+[Any additional notes, considerations, or open questions]
+
+## Implementation Checklist
+
+- [ ] Spec approved
+- [ ] Database migrations created
+- [ ] Models created/updated
+- [ ] Services created
+- [ ] Controllers created
+- [ ] Requests created (validation)
+- [ ] Resources created (transformation)
+- [ ] Routes defined
+- [ ] Tests written
+- [ ] Tests passing
+- [ ] Code reviewed
+- [ ] Documentation updated
+- [ ] API docs updated (if applicable)

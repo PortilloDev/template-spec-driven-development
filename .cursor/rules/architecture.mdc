@@ -1,0 +1,99 @@
+# Project Architecture
+
+## Architecture Principles
+
+This project follows a **Spec-Driven Development (SDD)** architecture with the following principles:
+
+### 1. Layered Architecture
+
+```
+┌─────────────────────────────────────┐
+│         Presentation Layer          │
+│  (Controllers, Requests, Resources)  │
+└─────────────────────────────────────┘
+                  ↓
+┌─────────────────────────────────────┐
+│         Application Layer            │
+│    (Services, Use Cases, DTOs)       │
+└─────────────────────────────────────┘
+                  ↓
+┌─────────────────────────────────────┐
+│          Domain Layer                │
+│    (Models, Entities, Value Objects) │
+└─────────────────────────────────────┘
+                  ↓
+┌─────────────────────────────────────┐
+│       Infrastructure Layer           │
+│  (Repositories, External Services)   │
+└─────────────────────────────────────┘
+```
+
+### 2. Folder Structure
+
+```
+app/
+├── Http/
+│   ├── Controllers/        # RESTful Controllers
+│   ├── Requests/          # Form Requests (Validation)
+│   ├── Resources/         # API Resources (Transformation)
+│   └── Middleware/        # Custom Middleware
+├── Services/              # Business Logic
+├── Repositories/          # Data Access (if using Repository Pattern)
+├── Models/                # Eloquent Models
+├── DTOs/                  # Data Transfer Objects
+├── Exceptions/            # Custom Exceptions
+└── Events/                # Domain Events
+```
+
+### 3. SOLID Principles
+
+- **Single Responsibility**: Each class has a single responsibility
+- **Open/Closed**: Open for extension, closed for modification
+- **Liskov Substitution**: Subclasses must be substitutable for their base classes
+- **Interface Segregation**: Specific interfaces instead of general ones
+- **Dependency Inversion**: Depend on abstractions, not implementations
+
+### 4. Design Patterns
+
+- **Repository Pattern**: For data access abstraction
+- **Service Layer**: For complex business logic
+- **DTO Pattern**: For data transfer between layers
+- **Factory Pattern**: For complex object creation
+- **Strategy Pattern**: For interchangeable algorithms
+
+### 5. Naming Conventions
+
+- **Controllers**: `UserController`, `TaskController` (suffix `Controller`)
+- **Services**: `UserService`, `TaskService` (suffix `Service`)
+- **Repositories**: `UserRepository`, `TaskRepository` (suffix `Repository`)
+- **DTOs**: `CreateUserDTO`, `UpdateTaskDTO` (suffix `DTO`)
+- **Requests**: `StoreUserRequest`, `UpdateTaskRequest` (HTTP verbs)
+- **Resources**: `UserResource`, `TaskResource` (suffix `Resource`)
+
+### 6. Separation of Concerns
+
+- **Controllers**: Only coordinate, delegate to Services
+- **Services**: Contain business logic
+- **Repositories**: Only data access, no business logic
+- **Models**: Only structure definition and relationships
+- **Requests**: Input validation
+- **Resources**: Output transformation
+
+### 7. Dependency Injection
+
+- Use dependency injection in constructors
+- Prefer interfaces over concrete implementations
+- Register bindings in `AppServiceProvider` when needed
+
+### 8. Error Handling
+
+- Use custom exceptions in `app/Exceptions/`
+- Return appropriate HTTP responses (200, 201, 400, 404, 422, 500)
+- Structured logging for debugging
+
+### 9. Testing
+
+- Unit tests for Services and business logic
+- Feature tests for endpoints and complete flows
+- Use Factories for test data
+- Maintain code coverage > 80%

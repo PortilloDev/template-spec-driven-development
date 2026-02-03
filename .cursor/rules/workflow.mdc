@@ -1,0 +1,90 @@
+# Spec-Driven Development Workflow
+
+## Overview
+
+This project follows **Spec-Driven Development (SDD)**, where specifications are the contract that drives all development work.
+
+## Workflow Steps
+
+### 1. Write the Spec First
+- Create or update a spec file in `specs/` directory
+- Specs define the contract: inputs, outputs, behaviors, edge cases
+- Use the spec template: `specs/templates/feature-spec.mdc`
+
+### 2. Review and Approve Spec
+- Specs must be reviewed before implementation
+- Specs serve as documentation and test requirements
+- Update specs if requirements change
+
+### 3. Implement According to Spec
+- Write code that fulfills the spec contract
+- Follow architecture guidelines from `architecture.mdc`
+- Use stack technologies from `stack.mdc`
+
+### 4. Write Tests Based on Spec
+- Tests validate that implementation matches the spec
+- Use `/test` command to generate test scaffolding
+- Ensure all spec scenarios are covered
+
+### 5. Refactor and Polish
+- Use `/refactor` command to ensure code quality
+- Follow PSR-12 standards
+- Maintain SOLID principles
+
+### 6. Git Workflow
+- Use `/git-flow` command for branch management
+- Follow conventional commits
+- Create PRs with spec references
+
+## Spec Structure
+
+Each spec should include:
+- **Feature Name**: Clear, descriptive name
+- **Description**: What the feature does
+- **Acceptance Criteria**: When is it done
+- **Inputs**: What data is required
+- **Outputs**: What data is returned
+- **Edge Cases**: Error scenarios and boundaries
+- **API Contract**: Request/Response formats (if applicable)
+
+## Development Cycle
+
+```
+Spec → Review → Implement → Test → Refactor → Review → Merge
+```
+
+## Branch Strategy
+
+- `main`: Production-ready code
+- `develop`: Integration branch
+- `feature/*`: New features (from specs)
+- `fix/*`: Bug fixes
+- `refactor/*`: Code improvements
+
+## Commit Messages
+
+Follow conventional commits:
+- `feat(spec): add user authentication spec`
+- `feat(api): implement user login endpoint`
+- `test(auth): add login validation tests`
+- `fix(auth): correct token expiration logic`
+- `refactor(services): extract user service logic`
+
+## Code Review Checklist
+
+- [ ] Spec is followed
+- [ ] Tests pass
+- [ ] Code follows architecture guidelines
+- [ ] No linter errors
+- [ ] Documentation updated
+- [ ] Edge cases handled
+
+## Definition of Done
+
+A feature is done when:
+1. Spec is written and approved
+2. Implementation matches spec
+3. All tests pass
+4. Code review approved
+5. Documentation updated
+6. No breaking changes (or documented)

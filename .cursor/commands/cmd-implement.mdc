@@ -1,0 +1,130 @@
+# /implement Command
+
+**Activar con `/implement`**
+
+## Purpose
+
+Execute implementation step by step, reading from `plan.md` and tracking progress in `tasks.md`. Implement code following the plan and mark tasks as complete.
+
+## Usage
+
+- `/implement` - Start implementation from plan.md
+- `/implement --step N` - Implement specific step number
+- `/implement --continue` - Continue from last completed step
+- `/implement --from-spec spec-name` - Implement directly from spec (if no plan)
+
+## Behavior
+
+When activated with `/implement`, the AI should:
+
+1. **Read `plan.md`**: Load the implementation plan
+2. **Read `tasks.md`**: Check current task status
+3. **Execute step by step**: Implement one step at a time
+4. **Mark tasks complete**: Update `tasks.md` as tasks are completed
+5. **Follow architecture**: Adhere to rules in `.cursor/rules/architecture.mdc`
+6. **Write code**: Actually implement the features
+7. **Update progress**: Keep `tasks.md` synchronized
+
+## Implementation Flow
+
+```
+1. Read plan.md
+2. Read tasks.md (or create if doesn't exist)
+3. Identify next incomplete task
+4. Implement the task
+5. Update tasks.md - mark task as complete
+6. Move to next task
+7. Repeat until all tasks done
+```
+
+## Tasks.md Structure
+
+The `tasks.md` file should track:
+
+```markdown
+# Implementation Tasks
+
+## Step 1: [Task Name]
+- [x] Subtask 1.1 - Completed
+- [x] Subtask 1.2 - Completed
+- [ ] Subtask 1.3 - In progress
+- [ ] Subtask 1.4 - Pending
+
+## Step 2: [Task Name]
+- [ ] Subtask 2.1 - Pending
+- [ ] Subtask 2.2 - Pending
+```
+
+## Instructions for AI
+
+When user activates `/implement`:
+
+1. **Read `plan.md`** - Load the implementation plan
+2. **Read or create `tasks.md`** - Track task completion
+3. **Find next incomplete task** - What needs to be done next
+4. **Implement the task**:
+   - Write the actual code
+   - Follow architecture guidelines
+   - Use proper patterns (Service, Repository, etc.)
+   - Add proper error handling
+   - Include comments where needed
+5. **Update `tasks.md`**:
+   - Mark completed subtasks with `[x]`
+   - Add completion notes if helpful
+   - Update status (Pending → In Progress → Completed)
+6. **Move to next task** - Continue with next step
+7. **Report progress** - Show what was completed
+
+## Step-by-Step Execution
+
+For each step in the plan:
+
+1. **Understand the task** - What needs to be built
+2. **Check dependencies** - Are prerequisites met?
+3. **Implement**:
+   - Create necessary files
+   - Write code following standards
+   - Follow SOLID principles
+   - Use proper naming conventions
+4. **Verify** - Does it match the plan?
+5. **Update tasks.md** - Mark as complete
+6. **Continue** - Move to next task
+
+## Code Quality During Implementation
+
+While implementing:
+- Follow PSR-12 coding standards
+- Use dependency injection
+- Follow SOLID principles
+- Add proper error handling
+- Include PHPDoc comments
+- Follow naming conventions from architecture.mdc
+
+## Integration
+
+- Uses `plan.md` as roadmap
+- Updates `tasks.md` for tracking
+- References `specs/` for requirements
+- Can be followed by `/test` command
+- Can be followed by `/refactor` command
+
+## Example
+
+User: `/implement`
+
+AI should:
+1. Read `plan.md` (e.g., "User Authentication Plan")
+2. Read `tasks.md` (check what's done)
+3. Find next task: "Step 1: Create User model migration"
+4. Implement: Create migration file
+5. Update `tasks.md`: Mark migration task as `[x]`
+6. Continue to next task: "Step 2: Update User model"
+7. Repeat until all tasks complete
+
+## Progress Reporting
+
+After each step or when asked, report:
+- Current step being worked on
+- Tasks completed in this session
+- Tasks remaining
+- Any blockers or issues encountered
